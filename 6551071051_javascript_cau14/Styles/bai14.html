@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Home</title>
+  <link rel="stylesheet" href="bai14.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <div class="image-effect" id="image-effect-2">
+    <img src="off.png" class="fadeEffect" id="bg-image">
+  </div>
+  <div class="switch-btn">
+    <div class="onoffswitch">
+      <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="myonoffswitch" tabindex="0" checked>
+      <label class="onoffswitch-label" for="myonoffswitch">
+        <span class="onoffswitch-inner"></span>
+        <span class="onoffswitch-switch"></span>
+      </label>
+    </div>
+  </div>
+  <script>
+    $(document).ready(function () {
+      $('#myonoffswitch').change(function () {
+        if ($(this).is(':checked')) {
+          $('body').css({
+            'background-color': 'white',
+            'color': 'black'
+          });
+          $('#bg-image').attr('src', 'on.png');
+        } else {
+          $('body').css({
+            'background-color': 'black',
+            'color': 'white'
+          });
+          $('#bg-image').attr('src', 'off.png');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
